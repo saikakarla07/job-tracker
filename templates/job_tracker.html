@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Job Tracker</title>
+    <link rel="stylesheet" href="/static/styles.css">
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', sans-serif;
+            background: url('/static/jobtracker-bg.webp') no-repeat center center fixed;
+            background-size: cover;
+            color: #fff;
+        }
+
+        .container {
+            background-color: rgba(0, 0, 0, 0.75);
+            padding: 30px;
+            border-radius: 15px;
+            width: 90%;
+            max-width: 600px;
+            margin: 50px auto;
+            box-shadow: 0 0 15px rgba(0, 0, 0, 0.6);
+        }
+
+        h1, h2 {
+            text-align: center;
+            margin-bottom: 20px;
+            color: #00ffd0;
+        }
+
+        form {
+            display: flex;
+            flex-direction: column;
+        }
+
+        label {
+            margin: 10px 0;
+        }
+
+        input[type="text"], select {
+            padding: 10px;
+            border: none;
+            border-radius: 8px;
+            width: 100%;
+            margin-top: 5px;
+            font-size: 1em;
+        }
+
+        button {
+            margin-top: 20px;
+            padding: 12px;
+            background-color: #00ffd0;
+            color: #000;
+            font-weight: bold;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+
+        button:hover {
+            background-color: #00bfa6;
+        }
+
+        ul {
+            margin-top: 20px;
+            list-style-type: none;
+            padding-left: 0;
+        }
+
+        li {
+            background-color: #333;
+            padding: 10px;
+            margin: 8px 0;
+            border-radius: 8px;
+        }
+
+        a {
+            display: block;
+            text-align: center;
+            margin-top: 25px;
+            color: #00ffd0;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        a:hover {
+            color: #fff;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Job Application Tracker</h1>
+        <form method="POST">
+            <label>Company:
+                <input type="text" name="company" required>
+            </label>
+            <label>Role:
+                <input type="text" name="role" required>
+            </label>
+            <label>Status:
+                <select name="status">
+                    <option>Applied</option>
+                    <option>Interview Scheduled</option>
+                    <option>Offer Received</option>
+                    <option>Rejected</option>
+                </select>
+            </label>
+            <button type="submit">Add Job</button>
+        </form>
+
+        <h2>Tracked Jobs</h2>
+        <ul>
+            {% for job in jobs %}
+                <li>{{ job[0] }} - {{ job[1] }} ({{ job[2] }})</li>
+            {% endfor %}
+        </ul>
+
+        <a href="/">Back to Home</a>
+    </div>
+</body>
+</html>
